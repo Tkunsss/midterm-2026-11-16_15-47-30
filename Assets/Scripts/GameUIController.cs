@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 [DefaultExecutionOrder(1000)]
 public class GameUIController : MonoBehaviour
@@ -182,6 +185,15 @@ public class GameUIController : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    static void QuitGame()
+    {
+#if UNITY_EDITOR
+        EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     static void SetCursorVisible(bool visible)
     {
         Cursor.lockState = visible ? CursorLockMode.None : CursorLockMode.Locked;
@@ -293,7 +305,8 @@ public class GameUIController : MonoBehaviour
             "Ready to conquer the course?",
             "WASD  MOVE          SPACE  JUMP\nDodge hazards, use checkpoints, and reach the finish!",
             "START GAME",
-            StartGame
+            StartGame,
+            QuitGame
         );
 
         victoryOverlay = CreateOverlay(
@@ -304,7 +317,8 @@ public class GameUIController : MonoBehaviour
             "You conquered the course!",
             "That was one awesome run!\nYou conquered every obstacle!",
             "PLAY AGAIN",
-            ReloadAndStart
+            ReloadAndStart,
+            QuitGame
         );
 
         hud = CreateUIObject("Game HUD", canvasObject.transform);
@@ -319,7 +333,8 @@ public class GameUIController : MonoBehaviour
         string subtitle,
         string instructions,
         string buttonLabel,
-        UnityEngine.Events.UnityAction onClick)
+        UnityEngine.Events.UnityAction onClick,
+        UnityEngine.Events.UnityAction onExit)
     {
         GameObject overlay = CreateUIObject(objectName, parent);
         RectTransform overlayRect = (RectTransform)overlay.transform;
@@ -368,13 +383,23 @@ public class GameUIController : MonoBehaviour
                 card.transform,
                 buttonLabel + " Button",
                 buttonLabel,
-                new Vector2(350f, 76f),
-                new Vector2(0f, -174f),
+                new Vector2(300f, 76f),
+                new Vector2(-160f, -174f),
                 Gold,
                 Navy,
                 onClick
             );
         }
+        CreateButton(
+            card.transform,
+            "Exit Game Button",
+            "EXIT GAME",
+            new Vector2(300f, 76f),
+            new Vector2(160f, -174f),
+            Coral,
+            Cream,
+            onExit
+        );
         AddText(card.transform, "Footer", "BIG JUMPS. WILD HAZARDS. ONE HAPPY RUNNER.",
             14, Navy, new Vector2(0f, -260f), FontStyle.Bold);
 

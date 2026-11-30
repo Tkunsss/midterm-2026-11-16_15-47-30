@@ -6,7 +6,7 @@ A Unity 3D obstacle-course game. Guide the player through the course, avoid haza
 
 The project is a 3D platforming game built around a course of floating platforms and hazards. The player runs and jumps through the level while moving obstacles and rolling barrels create timing challenges. Collectible coins provide optional rewards, and checkpoints save a respawn location so a fall does not always send the player back to the beginning. Reach the finish trigger to complete the course and open the victory screen.
 
-The game also includes a start screen, an in-game HUD, camera look and zoom controls, and a **PLAY AGAIN** option on the victory screen to begin another run.
+The game also includes a start screen, an in-game HUD, camera look and zoom controls, and an **EXIT GAME** option on both the start and victory screens. The victory screen also has a **PLAY AGAIN** option.
 
 ## Requirements
 
@@ -35,8 +35,8 @@ In Unity Hub:
 
 1. In the Project window, open `Assets/Scenes/SampleScene.unity`.
 2. Press the Unity Editor **Play** button.
-3. Select **START GAME** on the start screen.
-4. Reach the finish trigger to see the victory screen. Select **PLAY AGAIN** to reload the course and start a new run.
+3. Select **START GAME** on the start screen, or **EXIT GAME** to close the game.
+4. Reach the finish trigger to see the victory screen. Select **PLAY AGAIN** to reload the course, or **EXIT GAME** to close the game.
 
 ## Controls
 
