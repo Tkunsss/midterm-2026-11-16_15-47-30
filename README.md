@@ -1,5 +1,5 @@
 # Midterm Obstacle Course
-
+Video link: https://youtu.be/Csx-FMmqQxI 
 A Unity 3D obstacle-course game. Guide the player through the course, avoid hazards, activate checkpoints, and reach the finish.
 
 ## What this project does
